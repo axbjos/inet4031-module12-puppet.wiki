@@ -43,6 +43,8 @@ If we wanted a specific version of Puppet or any piece of software - and in the 
 
 ## Step 3: Test Puppet
 
+Before moving on to Part 2, let's do a quick test to make sure Puppet is working.
+
 Make sure you are in your home directory:
 
 ```
@@ -62,12 +64,12 @@ Change into the newly create local repository directory:
 cd inet4031-module12-puppet
 ```
 
-Look at the contents of the inet4031-manage-users.pp file.
+Look at the contents of the inet4031-manage-files.pp file.
 
 For example:
 
 ```
-cat inet4031-manage-users.pp
+cat inet4031-manage-files.pp
 ```
 
 It should contain this:
@@ -96,7 +98,7 @@ Now let's test that the Puppet Agent engine can process the manifest file and ma
 Run the following:
 
 ```
-sudo puppet apply testing_puppet.pp
+sudo puppet apply inet4031-manage-files.pp
 ```
 
 Verify that a new file named hello.txt was created in the /tmp directory and contains the text "hello world"
