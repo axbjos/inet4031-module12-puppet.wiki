@@ -6,7 +6,7 @@ You will use this VM to work on Puppet Manifest files in Parts 3 and 4
 
 Follow the list of steps in the link below.  Read through this document even if you have cloned VM's before.  I want you to clone it in a particular way.
 
-[How to Clone to Virtual MachineLinks to an external site.](https://docs.google.com/presentation/d/1j3xoGRquiu4ig0EhT97OWN_WRhW91qQgX2oBEHU83aY/edit?usp=sharing)
+[How to Clone to Virtual Machine](https://docs.google.com/presentation/d/1j3xoGRquiu4ig0EhT97OWN_WRhW91qQgX2oBEHU83aY/edit?usp=sharing)
 
  
 **SUBMISSION #2**
