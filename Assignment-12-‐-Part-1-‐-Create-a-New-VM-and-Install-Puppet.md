@@ -13,7 +13,6 @@ Create a new Virtual Machine similar to prior assignments:
 
 - Update the package repos on the server and upgrade it.
 
-$
 ```
 sudo apt update && apt upgrade
 ```
@@ -23,15 +22,14 @@ sudo apt update && apt upgrade
 Use apt (aptitude package manager) to install the puppet agent.
 
 ```
-{
-$ sudo apt install puppet
-}
+sudo apt install puppet
 ```
 
-Verify Puppet is working by typing in:
+Verify Puppet is working (it should return a version number - if you get "command not found" something is wrong:
 
-$ puppet --version
-
+```
+puppet --version
+```
 The version of Puppet available on Ubuntu package repo's should be 8.4.0 ( or thereabouts )
 
 When using the "apt" package manager to install software on an Ubuntu server, unless other modifications are made, Ubuntu will install the latest version of the software its on its own repositories.  In this case, the software is not coming from Puppet. 
@@ -46,8 +44,9 @@ If we wanted a specific version of Puppet or any piece of software - and in the 
 
 Make sure you are in your home directory:
 
-$ cd ~
-
+```
+cd ~
+```
 Then create a new directory:
 
 $ mkdir <userinitials>_inet4031_puppet_assignment11
