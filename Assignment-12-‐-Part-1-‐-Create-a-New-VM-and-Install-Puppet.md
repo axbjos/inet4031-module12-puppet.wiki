@@ -58,7 +58,7 @@ Then clone the start code in this repository:
 git clone https://github.com/axbjos/inet4031-module12-puppet.git
 ```
 
-Change into the newly create local repository directory:
+Change into the newly created local repository directory:
 
 ```
 cd inet4031-module12-puppet
