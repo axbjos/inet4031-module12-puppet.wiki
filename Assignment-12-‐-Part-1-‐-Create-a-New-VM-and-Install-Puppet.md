@@ -40,6 +40,7 @@ However Ubuntu's versions of open source software (like Apache, MySQL, Puppet, e
 
 If we wanted a specific version of Puppet or any piece of software - and in the real world you usually DO need a specific version - more configuration is needed.
 
+
 ## Step 3: Test Puppet
 
 Make sure you are in your home directory:
