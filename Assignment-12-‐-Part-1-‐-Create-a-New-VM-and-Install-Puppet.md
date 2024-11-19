@@ -1,6 +1,6 @@
 # Directions
 
-##Step 1:  Create a New Virtual Server (you MUST create a new one for this lab)
+## Step 1:  Create a New Virtual Server (you MUST create a new one for this lab)
 
 Create a new Virtual Machine similar to prior assignments:
 
@@ -47,50 +47,70 @@ Make sure you are in your home directory:
 ```
 cd ~
 ```
-Then create a new directory:
+Then clone the start code in this repository:
 
-$ mkdir <userinitials>_inet4031_puppet_assignment11
+[Starter Code](https://github.com/axbjos/inet4031-module12-puppet.git)
+
+```
+git clone https://github.com/axbjos/inet4031-module12-puppet.git
+```
+
+Change into the newly create local repository directory:
+
+```
+cd inet4031-module12-puppet
+```
+
+Look at the contents of the inet4031-manage-users.pp file.
 
 For example:
 
-$ mkdir jea_inet4031_puppet_assignment11
+```
+cat inet4031-manage-users.pp
+```
 
-Change into that directory
+It should contain this:
 
-$ cd <the directory name you created above>
-
-Now create a simple manifest file that adds a file to the /tmp directory.
-
-Create the file and name it testing_puppet.pp
-
-Use your editor of choice: nano or vi.  At this point doesn't matter which editor.  Just create the file.
-
-Inside the testing_puppet.pp file put this:
-
+```
 file { '/tmp/hello.txt':
   ensure  => file,
   content => "hello, world\n",
 }
+```
 
-Save the file and exit.
+A .pp file is a Puppet "Manifest" file. Read about [Puppet Manifest Files](https://www.puppet.com/docs/puppet/7/intro_puppet_language_and_code#lang_manifests)
 
-Now lets test that the Puppet Agent engine can process the manifest file and make changes to the server.  In this case, the manifest simply defines that a file should exist in /tmp.
+The purpose of a Configuration Management System is to take over the configuration of a server and eliminate manual configuration.  The configuration that needs to be done on a server is defined as code that the Configuration Management System supports.
+
+Puppet uses a Ruby style of programming language syntax. Configuration Management Systems such as Puppet define "resources" (configuration that needs to be done) using a **declarative** language. 
+
+In the example manifest above, the resource to be managed by Puppet is to ensure that a file named "hello.txt" containing the content "hello, world" is always in the /tmp directory.
+
+This is a non-sensical example.  All this code is doing to making sure a text file is in the temp directory. But is representative of how Puppet works at the basic level. We write code that defines **what** we want done, not **how we want done.**.  The code declares that a file, named hell.txt, must have the content "hello, world" and be located in the /tmp directory.
+
+There is no code that pertains to **how** this gets done.  Puppet does it however Puppet does it.  The admin only need to define **what** needs to get done.
+
+Now let's test that the Puppet Agent engine can process the manifest file and make changes to the server. 
 
 Run the following:
 
-$ sudo puppet apply testing_puppet.pp
+```
+sudo puppet apply testing_puppet.pp
+```
 
-A new file hello.txt should be created in the /tmp directory and should contain the text "hello world"
+Verify that a new file named hello.txt was created in the /tmp directory and contains the text "hello world"
 
-List the /tmp directory to see if the hello.txt file was created:
-
-$ ls /tmp
+```
+ls /tmp
+```
 
 You should see the hello.txt file
 
 Now view the contents of the file:
 
-$ cat /tmp/hello.txt
+```
+cat /tmp/hello.txt
+```
 
 You should see "hello world"
 
@@ -100,21 +120,26 @@ Take a screen shot of you listing the /tmp directory with the hello.txt file the
 
 ## Step 4: Clean Up
 
-Remove the artifacts created in Steps 3.
-
 Remove the file from /tmp.  For example:
 
 rm /tmp/hello.txt
 
-Remove the .pp file your created  and the directory you created. Delete it all with one command like this.  This will remove the directory and everything in it (the -r means recursive, the -f means final - delete without asking if ok).  For example:
+Remove the Git Repository you cloned to test Puppet:
 
-rm -rf jea_inet4031_puppet_assignment11
+```
+cd ..
+rm -rf inet4031-module12-puppet
+```
 
-Shutdown the VM.  Don't "Save" it - shut it down (off).
+(The "rm -rf" command will delete the entire directory and everything in it. The -r means recursive, the -f means final - delete without asking if ok). 
+
+**Shutdown the VM**  Don't "Save" it - shut it down (off).
 
 From the command line you could do this:
 
+```
 sudo shutdown now
+```
 
 Or use the VirtualBox GUI to shutdown the VM.
 
