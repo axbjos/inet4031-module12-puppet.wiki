@@ -123,10 +123,10 @@ Take a screen shot of you listing the /tmp directory with the hello.txt file the
 
 ## Step 4: Clean Up
 
-First, remove the file from /tmp.  For example:
+First, remove the file from /tmp. Need to use sudo since Puppet runs as the root user.
 
 ```
-rm /tmp/hello.txt
+sudo rm /tmp/hello.txt
 ```
 
 Then remove the Git Repository you cloned to test Puppet:
