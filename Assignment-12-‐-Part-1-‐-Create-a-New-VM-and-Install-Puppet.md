@@ -14,9 +14,7 @@ Create a new Virtual Machine similar to prior assignments:
 - Update the package repos on the server and upgrade it.
 
 ```
-{
 $ sudo apt update && apt upgrade
-}
 ```
 
 ## Step 2: Install Puppet Agent
